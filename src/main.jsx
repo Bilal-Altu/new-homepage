@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { formatPublishedAt, getLatestDirectusPosts as getLatestPosts, postImageUrl } from './lib/directus'
 import { validateContactPayload } from './lib/contact-contract'
 import { contactSuccessContent } from './lib/contact-success'
@@ -48,6 +48,7 @@ const referenceProjects = [
   { ...projects[3], description: 'Website, UX/UI und Entwicklung für verständliche technische Leistungen.', url: 'https://ing-kaltbrunn.de/', location: 'Heppenheim' },
   { ...projects[4], description: 'Website, UX/UI und Entwicklung für eine vielseitige Sportanlage.', url: 'https://pfrimmpark-arena.de/', location: 'Worms' },
   { name: 'Michael Noll Handpan', meta: 'Website, UX/UI, Entwicklung', image: asset('assets/projects/handpan-noll.webp'), description: 'Website und UX/UI für Handpan-Bau, Klang und persönliche Workshops.', url: 'https://bukkador-handpan.de/', location: 'Worms' },
+  { name: 'Ingenieurbüro Memic', meta: 'Website, SEO, Entwicklung', image: asset('assets/projects/ingenieurbuero-memic.webp'), description: 'Website für ein Ingenieurbüro für Tragwerksplanung, mit Querschnitt-Zeichnung im Hero.', url: 'https://www.ib-memic.de/', location: 'Mannheim' },
 ]
 
 const serviceItems = [
@@ -55,7 +56,7 @@ const serviceItems = [
   { Icon: FlowArrow, title: 'Automatisierung', text: 'Weniger Routine, mehr Zeit.' },
   { Icon: Robot, title: 'KI-Agenten', text: 'Erreichbar, wenn ihr es nicht seid.' },
   { Icon: BracketsCurly, title: 'Interne Tools', text: 'Systeme, die täglich genutzt werden.' },
-  { Icon: ShareNetwork, title: 'Social Media', text: 'Content, der sichtbar bleibt.' },
+  { Icon: ShareNetwork, title: 'Social-Media- & KI-Tools', text: 'Eigene Werkzeuge, die Arbeit abnehmen.' },
 ]
 
 const integrationLogos = [
@@ -83,26 +84,18 @@ const clientLogos = [
 ]
 
 const processSteps = [
-  ['Verstehen', 'Wir klären, was ihr wirklich braucht.'],
-  ['Gestalten', 'Wir machen die Idee sichtbar und klar.'],
-  ['Umsetzen', 'Wir bauen die passende digitale Lösung.'],
-  ['Verbessern', 'Wir bleiben dran, wenn ihr wachst.'],
+  ['Verstehen', 'Ich kläre mit euch, was ihr wirklich braucht.'],
+  ['Gestalten', 'Ich mache die Idee sichtbar und klar.'],
+  ['Umsetzen', 'Ich baue die passende digitale Lösung.'],
+  ['Verbessern', 'Ich bleibe dran, wenn ihr wachst.'],
 ]
 
 const founderProfiles = {
-  alex: {
-    name: 'Alexandros Kodalis',
-    portrait: 'assets/people/alex-kodalis.webp',
-    intro: 'Marketing, Design und digitale Systeme.',
-    facts: ['Ausbildung zum Kaufmann für Marketingkommunikation', 'Fokus auf Web Development & Frontend Engineering', 'Spezialisierung auf KI-Workflows und Automatisierung', 'Leidenschaft für UI/UX und digitales Design', 'Performance-, SEO- und Conversion-orientierte Entwicklung'],
-    experience: [['2024–2026', 'Kaufmann für Marketingkommunikation (Ausbildung)'], ['Marketing', 'Webentwicklung & E-Commerce'], ['Frontend', 'Responsive Websites & UI-Systeme'], ['Automation', 'n8n, APIs & KI-Workflows'], ['Design', 'Corporate Design & digitale Markenauftritte']],
-    linkedin: 'https://www.linkedin.com/in/alexandros-kodalis-42a908334/',
-  },
   bilal: {
     name: 'Bilal Altuntas',
     portrait: 'assets/people/bilal-altuntas.webp',
-    intro: 'Bilal bringt technisches Verständnis und einen praxisnahen Blick aus der Automobilbranche mit. Bei SideTwo fokussiert er sich auf einfache, funktionierende Lösungen.',
-    facts: ['Kfz-Hintergrund: Ausbildung im Kfz-Bereich', 'Weiterbildung: IHK-Qualifikation', 'SideTwo: praxisnahe digitale Lösungen für Unternehmen'],
+    intro: 'Ich bringe technisches Verständnis und einen praxisnahen Blick aus der Automobilbranche mit. Bei sideTwo baue ich einfache Lösungen, die im Alltag funktionieren.',
+    facts: ['Kfz-Hintergrund: Ausbildung im Kfz-Bereich', 'Weiterbildung: IHK-Qualifikation', 'sideTwo: Webseiten, Automatisierung und KI-Werkzeuge aus Bürstadt'],
     profileHref: instagramProfile?.href,
     profileLabel: instagramProfile?.label,
   },
@@ -110,32 +103,36 @@ const founderProfiles = {
 
 const faqItems = [
   {
-    question: 'Welche digitalen Leistungen bietet SideTwo?',
-    answer: 'Wir entwickeln Websites, Automatisierungen, KI-gestützte Workflows, interne Tools und Social-Media-Auftritte. Entscheidend ist nicht das einzelne Tool, sondern eine Lösung, die eure Arbeit und eure Anfragen wirklich leichter macht.',
+    question: 'Welche digitalen Leistungen bietet sideTwo?',
+    answer: 'Ich baue Webseiten, Automatisierungen, KI-Agenten, interne Tools und eigene Social-Media- und KI-Werkzeuge. Entscheidend ist nicht das einzelne Tool, sondern eine Lösung, die eure Arbeit und eure Anfragen wirklich leichter macht.',
   },
   {
-    question: 'Für welche Unternehmen arbeitet ihr?',
-    answer: 'Wir arbeiten besonders gern mit Handwerksbetrieben, Dienstleistungsunternehmen, Gastronomie und lokalen Marken aus der Region Mannheim, Worms, Bergstraße und darüber hinaus. Wichtig ist ein echtes Vorhaben, kein bestimmtes Unternehmensalter oder eine bestimmte Größe.',
+    question: 'Für welche Unternehmen arbeitest du?',
+    answer: 'Besonders gern für Handwerksbetriebe, Dienstleister, Gastronomie und lokale Marken aus der Region Mannheim, Worms, Bergstraße und darüber hinaus. Wichtig ist ein echtes Vorhaben, kein bestimmtes Unternehmensalter oder eine bestimmte Größe.',
   },
   {
-    question: 'Kann SideTwo eine bestehende Website verbessern?',
-    answer: 'Ja. Wir schauen zuerst auf Struktur, Inhalte, Geschwindigkeit, mobile Nutzung und Anfragen. Danach entscheiden wir gemeinsam, ob ein gezieltes Update reicht oder ein neuer digitaler Auftritt sinnvoller ist.',
+    question: 'Kann sideTwo eine bestehende Website verbessern?',
+    answer: 'Ja. Ich schaue zuerst auf Struktur, Inhalte, Geschwindigkeit, mobile Nutzung und Anfragen. Danach entscheiden wir gemeinsam, ob ein gezieltes Update reicht oder ein neuer Auftritt sinnvoller ist.',
   },
   {
-    question: 'Unterstützt ihr bei SEO und lokaler Sichtbarkeit?',
-    answer: 'Bei neuen Websites legen wir eine saubere technische Basis für Suchmaschinen an: klare Seitenstruktur, relevante Inhalte, schnelle mobile Darstellung und lokale Signale. Konkrete Rankings versprechen wir nicht, aber wir bauen die Voraussetzungen dafür.',
+    question: 'Unterstützt du bei SEO und lokaler Sichtbarkeit?',
+    answer: 'Bei neuen Websites lege ich eine saubere technische Basis für Suchmaschinen an: klare Seitenstruktur, relevante Inhalte, schnelle mobile Darstellung und lokale Signale. Konkrete Rankings verspreche ich nicht, aber ich baue die Voraussetzungen dafür.',
   },
   {
     question: 'Wann sind Automatisierung oder KI-Agenten sinnvoll?',
-    answer: 'Wenn wiederkehrende Anfragen, Terminabstimmungen, Nachfassaktionen oder interne Informationen Zeit kosten, prüfen wir den Ablauf mit euch. Dann automatisieren wir nur die Schritte, die eurem Team zuverlässig Arbeit abnehmen.',
+    answer: 'Wenn wiederkehrende Anfragen, Terminabstimmungen, Nachfassaktionen oder interne Informationen Zeit kosten, prüfe ich den Ablauf mit euch. Dann automatisiere ich nur die Schritte, die eurem Team zuverlässig Arbeit abnehmen.',
   },
   {
-    question: 'Könnt ihr Website, Backend und Bestellsystem zusammen umsetzen?',
-    answer: 'Ja. Wenn ein Projekt es braucht, verbinden wir den sichtbaren Auftritt mit den Prozessen dahinter, zum Beispiel Anfragen, Bestellungen, Formulare oder interne Abläufe. So entsteht kein schöner Auftritt ohne funktionierendes System.',
+    question: 'Was sind Social-Media- und KI-Tools?',
+    answer: 'Kleine Werkzeuge, die genau eine wiederkehrende Aufgabe übernehmen. Ein Beispiel: Für einen Fliesenhändler habe ich ein Schnitt-Tool gebaut. Er lädt seine Videos hoch, die KI schreibt mit und schneidet daraus fertige Hochformat-Clips mit Untertiteln für Social Media.',
   },
   {
-    question: 'Wie startet ein Projekt mit SideTwo?',
-    answer: 'Ihr beschreibt kurz euer Vorhaben über das Kontaktformular. Danach sprechen wir persönlich über Ziel, Ausgangslage und Prioritäten. Erst wenn klar ist, was sinnvoll ist, schlagen wir den nächsten konkreten Schritt vor.',
+    question: 'Kannst du Website, Backend und Bestellsystem zusammen umsetzen?',
+    answer: 'Ja. Wenn ein Projekt es braucht, verbinde ich den sichtbaren Auftritt mit den Prozessen dahinter, zum Beispiel Anfragen, Bestellungen, Formulare oder interne Abläufe. So entsteht kein schöner Auftritt ohne funktionierendes System.',
+  },
+  {
+    question: 'Wie startet ein Projekt mit sideTwo?',
+    answer: 'Ihr beschreibt kurz euer Vorhaben über das Kontaktformular. Danach sprechen wir persönlich über Ziel, Ausgangslage und Prioritäten. Erst wenn klar ist, was sinnvoll ist, schlage ich den nächsten konkreten Schritt vor.',
   },
 ]
 
@@ -216,7 +213,7 @@ function Navigation() {
   return (
     <header className="nav-shell">
       <nav className="nav-pill" aria-label="Hauptnavigation">
-        <a className="nav-logo" href={asset('')} aria-label="SideTwo Startseite">
+        <a className="nav-logo" href={asset('')} aria-label="sideTwo Startseite">
           <SideTwoLogo />
         </a>
         <div className="nav-links">
@@ -253,15 +250,15 @@ function Hero() {
       <Navigation />
       <div className="hero-atmosphere" aria-hidden="true">
         <picture>
-          <source media="(max-width: 600px)" srcSet={asset('assets/editorial/hero-founders-portrait.webp')} />
-          <img src={asset('assets/editorial/hero-founders-landscape.webp')} alt="" width="1672" height="941" fetchPriority="high" decoding="async" />
+          <source media="(max-width: 600px)" srcSet={asset('assets/editorial/hero-bilal-portrait.webp')} />
+          <img src={asset('assets/editorial/hero-bilal-landscape.webp')} alt="" width="1672" height="941" fetchPriority="high" decoding="async" />
         </picture>
         <span className="hero-micro hero-micro-side">[KI-GENERIERT]</span>
         <span className="hero-micro hero-micro-bottom">[MANNHEIM / 2026]</span>
       </div>
       <div className="hero-content">
         <div className="hero-heading">
-          <a className="google-rating" href={googleProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="SideTwo auf Google ansehen">
+          <a className="google-rating" href={googleProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="sideTwo auf Google ansehen">
             <span className="google-rating-avatars" aria-hidden="true" style={{ '--google-rating-avatar-image': `url(${asset('assets/people/google-review-avatars.webp')})` }}>
               <span />
               <span />
@@ -276,7 +273,7 @@ function Hero() {
             </span>
           </a>
           <h1>
-            <span>Wir bauen</span>
+            <span>Ich baue</span>
             <span>digitale Auftritte,</span>
             <span>die <em>arbeiten.</em></span>
           </h1>
@@ -375,7 +372,7 @@ function ScrollFillHeading({ id, className = '', text, fillColor, mutedColor }) 
 }
 
 function StudioImpact() {
-  const headline = 'Wir machen digitale Arbeit leichter. Damit ihr wieder Zeit für Kunden, Entscheidungen und das Wesentliche habt.'
+  const headline = 'Ich mache digitale Arbeit leichter. Damit ihr wieder Zeit für Kunden, Entscheidungen und das Wesentliche habt.'
   const headlineWords = headline.split(' ')
   let letterIndex = 0
   const sectionRef = useRef(null)
@@ -480,13 +477,12 @@ function StudioImpact() {
         <p>Websites, Automatisierungen und KI, die nicht mehr Arbeit machen — sondern sie abnehmen.</p>
       </div>
       <div className="studio-impact-grid">
-        <button className="impact-card impact-team" ref={profileTriggerRef} type="button" onClick={() => setProfileOpen(true)} aria-haspopup="dialog" aria-label="Profile von Alexandros Kodalis und Bilal Altuntas öffnen">
-          <div className="impact-team-portraits" aria-label="Alexandros Kodalis und Bilal Altuntas">
-            <img src={asset('assets/people/alex-kodalis.webp')} alt="Alexandros Kodalis" loading="lazy" decoding="async" width="1254" height="1254" />
+        <button className="impact-card impact-team is-solo" ref={profileTriggerRef} type="button" onClick={() => setProfileOpen(true)} aria-haspopup="dialog" aria-label="Profil von Bilal Altuntas öffnen">
+          <div className="impact-team-portraits">
             <img src={asset('assets/people/bilal-altuntas.webp')} alt="Bilal Altuntas" loading="lazy" decoding="async" width="1254" height="1254" />
           </div>
-          <strong>Zwei Köpfe.</strong>
-          <p>Strategie und Umsetzung, zusammen gedacht.</p>
+          <strong>Ein Ansprechpartner.</strong>
+          <p>Von der ersten Idee bis zum Livegang.</p>
           <span className="impact-team-actions" aria-hidden="true">
             <span><Phone weight="fill" /></span>
             <span><ChatCenteredText weight="fill" /></span>
@@ -501,7 +497,7 @@ function StudioImpact() {
             <i className="impact-project-link" aria-hidden="true"><ArrowUpRight weight="bold" /></i>
           </a>
           <article className="impact-card impact-quote">
-            <p>Wir sind die <b>zweite Seite</b> eures Unternehmens — die <b>digitale, die mitdenkt.</b></p>
+            <p>sideTwo ist die <b>zweite Seite</b> eures Unternehmens — die <b>digitale, die mitdenkt.</b></p>
           </article>
         </div>
         <article className="impact-card impact-time">
@@ -516,17 +512,17 @@ function StudioImpact() {
               </div>
             ))}
           </div>
-          <strong>Wir arbeiten mit diesen Tools.</strong>
+          <strong>Ich arbeite mit diesen Tools.</strong>
           <p>Um eure Projekte schnell, direkt und reibungslos umzusetzen.</p>
         </article>
         <div className="impact-contact-stack">
           <article className={`impact-card impact-speed${contactMessagesReady ? ' contact-messages-ready' : ''}`} ref={contactCardRef}>
             <div className="impact-support-message">
               <span className="impact-support-avatar" aria-hidden="true">
-                <img src={asset('assets/people/alex-kodalis.webp')} alt="" loading="lazy" decoding="async" />
+                <img src={asset('assets/people/bilal-altuntas.webp')} alt="" loading="lazy" decoding="async" />
                 <i>1</i>
               </span>
-              <span className="impact-support-copy"><small>Alex sagt:</small><b>Wie können wir helfen?</b></span>
+              <span className="impact-support-copy"><small>Bilal sagt:</small><b>Wie kann ich helfen?</b></span>
             </div>
             <div className="impact-customer-message" aria-label="Kundenanfrage">
               <span className="impact-customer-avatar" aria-hidden="true" style={{ '--customer-avatar-image': `url(${asset('assets/people/google-review-avatars.webp')})` }}><i>1</i></span>
@@ -541,16 +537,16 @@ function StudioImpact() {
           <article className="team-modal team-overview-modal" ref={profileDialogRef} tabIndex="-1" role="dialog" aria-modal="true" aria-labelledby="team-modal-title" onMouseDown={(event) => event.stopPropagation()}>
             <button className="reference-modal-close" type="button" onClick={() => setProfileOpen(false)} aria-label="Profil schließen"><X weight="bold" /></button>
             <header className="team-overview-head">
-              <div className="team-overview-portrait-duo" aria-label="Alexandros Kodalis und Bilal Altuntas">
+              <div className="team-overview-portrait-duo is-solo" aria-label="Bilal Altuntas">
                 {Object.entries(founderProfiles).map(([key, founder]) => <span className={`team-overview-portrait team-overview-portrait-${key}`} key={key}><img src={asset(founder.portrait)} alt="" /></span>)}
               </div>
-              <div className="team-overview-heading-copy"><span>Gründer · SideTwo</span><h3 id="team-modal-title">Zwei Köpfe. Eine digitale Seite.</h3><p>Strategie, Gestaltung und technische Umsetzung direkt aus einer Hand.</p></div>
+              <div className="team-overview-heading-copy"><span>Inhaber · sideTwo</span><h3 id="team-modal-title">Ein Kopf. Eine digitale Seite.</h3><p>Strategie, Gestaltung und technische Umsetzung direkt aus einer Hand.</p></div>
             </header>
             <div className="team-overview-grid">
               {Object.entries(founderProfiles).map(([key, founder]) => (
                 <article className={`team-profile-card team-profile-card-${key}`} key={key}>
                   <div className="team-profile-content">
-                    <p>Gründer · SideTwo</p><h4>{founder.name}</h4><strong>{founder.intro}</strong>
+                    <p>Inhaber · sideTwo · Bürstadt</p><h4>{founder.name}</h4><strong>{founder.intro}</strong>
                     <ul>{founder.facts.slice(0, 3).map((fact) => <li key={fact}>{fact}</li>)}</ul>
                     {founder.linkedin ? <a href={founder.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn-Profil <ArrowRight size={15} weight="bold" /></a> : founder.profileHref ? <a href={founder.profileHref} target="_blank" rel="noopener noreferrer">{founder.profileLabel} <ArrowRight size={15} weight="bold" /></a> : null}
                   </div>
@@ -592,7 +588,7 @@ function ReferencesSequence() {
     return () => media.removeEventListener('change', sync)
   }, [])
 
-  const pageSize = isCompact ? 3 : 6
+  const pageSize = referenceProjects.length
   const pageCount = Math.ceil(referenceProjects.length / pageSize)
   const visibleProjects = referenceProjects.slice(page * pageSize, page * pageSize + pageSize)
   const changePage = (direction) => setPage((current) => (current + direction + pageCount) % pageCount)
@@ -607,11 +603,11 @@ function ReferencesSequence() {
   }
 
   return (
-    <section className="references-sequence" id="referenzen" aria-labelledby="references-title">
+    <section className="references-sequence references-all" id="referenzen" aria-labelledby="references-title">
       <header className="references-heading">
         <ScrollFillHeading id="references-title" className="references-scroll-title" text="Digitale Arbeit, die sichtbar wirkt." fillColor="#182425" mutedColor="rgba(24, 36, 37, .19)" />
         <div className="references-heading-side">
-          <p>Ein Ausschnitt der Auftritte, die wir für Unternehmen aus der Region gestaltet und umgesetzt haben.</p>
+          <p>Alle Auftritte, die ich für Unternehmen aus der Region gestaltet und umgesetzt habe. Klickt eine Kachel an, um die Seite anzusehen.</p>
           {pageCount > 1 ? <div className="reference-pagination"><button type="button" onClick={() => changePage(-1)} aria-label="Vorherige Referenzen"><CaretLeft weight="bold" /></button><button type="button" onClick={() => changePage(1)} aria-label="Nächste Referenzen"><CaretRight weight="bold" /></button></div> : null}
         </div>
       </header>
@@ -652,6 +648,9 @@ function ServiceCardVisual({ type, image, name }) {
   if (type === 'tools') {
     return <div className="service-art service-art-tools" aria-hidden="true"><div className="tool-window"><div className="tool-side"><i /><i /><i /><i /></div><div className="tool-main"><div className="tool-title"><span /><b>Arbeitsbereich</b><i /></div><div className="tool-metrics"><span><i /><b /><small>Anfragen</small></span><span><i /><b /><small>Aufgaben</small></span><span><i /><b /><small>Projekte</small></span></div><em className="tool-pie" /><div className="tool-chart"><strong>Aktivität</strong><i /><i /><i /><i /><i /><i /></div><div className="tool-list"><span><i />Freigabe einholen</span><span><i />Projekt aktualisieren</span><span><i />Antwort vorbereiten</span></div></div></div></div>
   }
+  if (type === 'cutter') {
+    return <div className="service-art service-art-cutter" aria-hidden="true"><div className="cutter-phone"><span className="cutter-play" /><span className="cutter-subtitle">Vorher. <b>Nachher.</b></span><span className="cutter-progress"><i /></span></div><div className="cutter-panel"><div className="cutter-head"><i /><span>Clip-Schnitt</span><b>KI</b></div><div className="cutter-track"><span className="is-cut" /><span /><span className="is-cut" /><span /><span className="is-cut" /></div><div className="cutter-track cutter-track-text"><span /><span /><span /></div><div className="cutter-result"><span>3 Clips fertig</span><small>9:16 · mit Untertiteln</small></div></div></div>
+  }
   return <div className="service-art service-art-social" aria-hidden="true"><div className="social-phone"><img src={image} alt="" loading="lazy" decoding="async" /></div><div className="social-calendar"><img src={asset('assets/services/meta-business-insights.png')} alt="" loading="lazy" decoding="async" /></div></div>
 }
 
@@ -684,10 +683,9 @@ function ServiceShowcase() {
       tone: 'sand',
     },
     {
-      name: 'Social Media',
-      description: 'Content und Betreuung, die euren Auftritt konsistent sichtbar und relevant hält.',
-      image: asset('assets/services/sidetwo-instagram-screen.png'),
-      type: 'social',
+      name: 'Social-Media- & KI-Tools',
+      description: 'Eigene Werkzeuge mit KI, zum Beispiel ein Schnitt-Tool, das aus euren Videos fertige Clips für Social Media macht.',
+      type: 'cutter',
       tone: 'rose',
     },
   ]
@@ -788,11 +786,11 @@ function CaseStudiesPlaceholder() {
   ]
 
   return (
-    <section className="proof-placeholder" id="fallstudien" aria-labelledby="proof-placeholder-title">
+    <section className="proof-placeholder proof-wall" id="fallstudien" aria-labelledby="proof-placeholder-title">
       <div className="proof-carousel-layout">
         <header className="proof-placeholder-head">
-          <ScrollFillHeading id="proof-placeholder-title" className="proof-scroll-title" text="Fallstudien und Stimmen, die mehr erzählen." fillColor="#1d3030" mutedColor="rgba(29, 48, 48, .24)" />
-          <p>Echte Ergebnisse aus der Zusammenarbeit mit Unternehmen aus der Region – von der ersten Idee bis zur sichtbaren Wirkung.</p>
+          <ScrollFillHeading id="proof-placeholder-title" className="proof-scroll-title" text="Was Kunden über sideTwo schreiben." fillColor="#1d3030" mutedColor="rgba(29, 48, 48, .24)" />
+          <p>Echte Google-Bewertungen von Unternehmen aus der Region. Ein Klick auf den Pfeil öffnet die Bewertung bei Google.</p>
           <div className="reference-pagination proof-carousel-nav" aria-label="Fallstudien navigieren"><button className="proof-carousel-previous" type="button" onClick={() => moveRail(-1)} aria-label="Vorherige Fallstudie"><CaretLeft weight="bold" /></button><button className="proof-carousel-forward" type="button" onClick={() => moveRail(1)} aria-label="Nächste Fallstudie"><CaretRight weight="bold" /></button></div>
         </header>
         <div className="proof-carousel-stage">
@@ -859,7 +857,7 @@ function Services() {
     <section className="services grid-bg" id="leistungen-archiv">
       <div className="services-visual reveal-on-scroll">
         <div className="services-halo" />
-        <img src={asset('assets/people/alex-kodalis.webp')} alt="Alex Kodalis" loading="lazy" decoding="async" width="1254" height="1254" />
+        <img src={asset('assets/people/bilal-altuntas.webp')} alt="Bilal Altuntas" loading="lazy" decoding="async" width="1254" height="1254" />
         {serviceItems.map(({ Icon, title, text }, index) => (
           <div className={`service-card card-${index + 1}`} key={title}>
             <Icon weight="duotone" /><div><strong>{title}</strong><span>{text}</span></div>
@@ -867,8 +865,8 @@ function Services() {
         ))}
       </div>
       <div className="services-copy reveal-on-scroll">
-        <h2>Was wir am<br /><em>besten können.</em></h2>
-        <p><b>Wir bauen nicht einfach digital.</b> Gestaltung, Entwicklung und Automatisierung werden zu Lösungen, die klar aussehen und zuverlässig funktionieren.</p>
+        <h2>Was ich am<br /><em>besten kann.</em></h2>
+        <p><b>Ich baue nicht einfach digital.</b> Gestaltung, Entwicklung und Automatisierung werden zu Lösungen, die klar aussehen und zuverlässig funktionieren.</p>
         <div className="services-actions"><Button>Projekt anfragen</Button><Button href="#projekte" secondary>Projekte ansehen</Button></div>
       </div>
     </section>
@@ -983,7 +981,7 @@ function Contact() {
     const validation = validateContactPayload({ ...fields, projectType, turnstileToken }, { requireTurnstile: productionWorkflowEnabled })
     if (!validation.ok) { setErrors(validation.errors); setNotice(validation.errors.form || 'Bitte prüfe die markierten Felder.'); return }
     setErrors({})
-    if (!productionWorkflowEnabled) { setNotice('Der Formularversand ist vor dem Produktivstart noch nicht verfügbar. Bitte schreibt uns bis dahin an info@sidetwo.de.'); return }
+    if (!productionWorkflowEnabled) { setNotice('Der Formularversand ist vor dem Produktivstart noch nicht verfügbar. Bitte schreibt mir bis dahin an info@sidetwo.de.'); return }
     setIsSubmitting(true)
     setNotice('')
     try {
@@ -1018,23 +1016,23 @@ function Contact() {
       </div>
       <div className="project-start-inner">
         <div className="project-start-copy">
-          <ScrollFillHeading id="project-start-title" className="contact-scroll-title" text="Lasst uns herausfinden, was wir für euch umsetzen können." fillColor="#edf1ec" mutedColor="rgba(237, 241, 236, .28)" />
-          <p>Ihr habt eine Idee, ein konkretes Projekt oder wisst noch nicht genau, welche Lösung passt? Beantwortet ein paar kurze Fragen – wir melden uns mit einer ehrlichen ersten Einschätzung.</p>
+          <ScrollFillHeading id="project-start-title" className="contact-scroll-title" text="Lasst uns herausfinden, was ich für euch umsetzen kann." fillColor="#edf1ec" mutedColor="rgba(237, 241, 236, .28)" />
+          <p>Ihr habt eine Idee, ein konkretes Projekt oder wisst noch nicht genau, welche Lösung passt? Beantwortet ein paar kurze Fragen – ich melde mich mit einer ehrlichen ersten Einschätzung.</p>
           <div className="project-start-trust" aria-label="Hinweise zur Anfrage"><span>Unverbindlich</span><span>Persönliche Rückmeldung</span><span>In der Regel innerhalb von 24 Stunden</span></div>
-          <div className="project-start-image"><img src={asset('assets/contact/project-start-team.jpg')} alt="Alex und Bilal von SideTwo bei der gemeinsamen Projektarbeit" loading="lazy" decoding="async" width="1536" height="1024" /><span className="ai-generated-label" aria-hidden="true">KI-generiert</span></div>
+          <div className="project-start-image"><img src={asset('assets/contact/project-start-bilal.webp')} alt="Bilal Altuntas von sideTwo" loading="lazy" decoding="async" width="780" height="629" /><span className="ai-generated-label" aria-hidden="true">KI-generiert</span></div>
         </div>
         <div className="project-start-form-wrap">
           {successSubmission && successContent ? (
             <section className="project-start-success" aria-live="polite" aria-labelledby="contact-success-title">
               <div className="project-success-check" aria-hidden="true">✓</div>
               <span className="project-success-eyebrow">Anfrage angekommen</span>
-              <h3 id="contact-success-title" ref={successHeadingRef} tabIndex="-1">Das war’s von dir.<br />Jetzt sind wir dran.</h3>
+              <h3 id="contact-success-title" ref={successHeadingRef} tabIndex="-1">Das war’s von dir.<br />Jetzt bin ich dran.</h3>
               <p className="project-success-copy">{successContent.acknowledgement}</p>
               <div className="project-success-project"><span>Dein Projekt</span><strong>{successSubmission.projectType}</strong></div>
               <ol className="project-success-timeline" aria-label="So geht es mit deiner Anfrage weiter">
                 <li className="is-complete"><i aria-hidden="true">✓</i><div><strong>Anfrage angekommen</strong><span>Erfolgreich übermittelt</span></div></li>
-                <li><i aria-hidden="true">02</i><div><strong>Wir schauen’s uns an</strong><span>Persönlich, nicht automatisch</span></div></li>
-                <li><i aria-hidden="true">03</i><div><strong>Wir melden uns</strong><span>Mit den nächsten Schritten</span></div></li>
+                <li><i aria-hidden="true">02</i><div><strong>Ich schau’s mir an</strong><span>Persönlich, nicht automatisch</span></div></li>
+                <li><i aria-hidden="true">03</i><div><strong>Ich melde mich</strong><span>Mit den nächsten Schritten</span></div></li>
               </ol>
               <div className="project-success-closing"><div><strong>{successContent.closing}</strong><span>Bis dahin schon mal neugierig?</span></div><a className="project-success-cta" href={asset('#referenzen')}>Unsere Arbeit ansehen <ArrowRight size={16} weight="bold" /></a></div>
             </section>
@@ -1042,8 +1040,8 @@ function Contact() {
             <div className="project-start-progress"><div><span>Schritt {step} von 2</span><strong>{step === 1 ? 'Leistung auswählen' : 'Kontakt teilen'}</strong></div></div>
             {step === 1 ? (
               <fieldset className="project-service-choices">
-                <legend>Wobei können wir euch unterstützen?</legend>
-                {['Webseite', 'Automatisierung', 'KI-Agenten', 'Social Media Betreuung', 'Noch nicht sicher'].map((choice) => (
+                <legend>Wobei kann ich euch unterstützen?</legend>
+                {['Webseite', 'Automatisierung', 'KI-Agenten', 'Social-Media- & KI-Tools', 'Noch nicht sicher'].map((choice) => (
                   <label key={choice} className={projectType === choice ? 'is-selected' : ''}><input type="radio" name="projectType" value={choice} checked={projectType === choice} onChange={() => setProjectType(choice)} /><span>{choice}</span><i aria-hidden="true"><ArrowUpRight weight="bold" /></i></label>
                 ))}
               </fieldset>
@@ -1086,10 +1084,10 @@ function FAQ() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="faq-intro">
         <ScrollFillHeading id="faq-title" className="faq-scroll-title" text="Fragen, die vor dem Start wichtig sind." fillColor="#1c3030" mutedColor="rgba(28, 48, 48, .25)" />
-        <p>Hier findet ihr klare Antworten zu Websites, Automatisierung, KI und der Zusammenarbeit mit SideTwo.</p>
+        <p>Hier findet ihr klare Antworten zu Websites, Automatisierung, KI und der Zusammenarbeit mit sideTwo.</p>
         <aside className="faq-personal-card">
-          <div className="faq-personal-portraits"><img src={asset('assets/people/alex-kodalis.webp')} alt="Alexandros Kodalis" loading="lazy" decoding="async" width="1254" height="1254" /><img src={asset('assets/people/bilal-altuntas.webp')} alt="Bilal Altuntas" loading="lazy" decoding="async" width="1254" height="1254" /></div>
-          <strong>Alex und Bilal von SideTwo</strong><p>Ihr habt einen Sonderfall oder möchtet einfach kurz sprechen? Schreibt uns.</p>
+          <div className="faq-personal-portraits is-solo"><img src={asset('assets/people/bilal-altuntas.webp')} alt="Bilal Altuntas" loading="lazy" decoding="async" width="1254" height="1254" /></div>
+          <strong>Bilal von sideTwo</strong><p>Ihr habt einen Sonderfall oder möchtet einfach kurz sprechen? Schreibt mir.</p>
           <a href="#kontakt">Projekt anfragen <ArrowRight size={16} weight="bold" /></a>
         </aside>
       </div>
@@ -1173,14 +1171,14 @@ function Footer() {
         </nav>
         <nav className="footer-col footer-services" aria-label="Leistungen">
           <strong>Leistungen</strong>
-          <a href="#leistungen">Webseiten</a><a href="#leistungen">Automatisierung</a><a href="#leistungen">KI-Agenten</a><a href="#leistungen">Social Media</a>
+          <a href="#leistungen">Webseiten</a><a href="#leistungen">Automatisierung</a><a href="#leistungen">KI-Agenten</a><a href="#leistungen">Social-Media- &amp; KI-Tools</a>
         </nav>
         <div className="footer-col footer-contact">
           <strong>Kontakt</strong>
           <a href="#kontakt">Projekt anfragen</a><a href="#kontakt">Unverbindlich sprechen</a><a href="mailto:info@sidetwo.de">info@sidetwo.de</a><a href="#kontakt">Kontaktformular</a>
         </div>
       </div>
-      <div className="footer-bottom"><span>© 2026 SideTwo. Alle Rechte vorbehalten.</span><span>Alexandros Kodalis &amp; Bilal Altuntas</span><span><a href={asset('impressum')}>Impressum</a><a href={asset('datenschutz')}>Datenschutz</a></span></div>
+      <div className="footer-bottom"><span>© 2026 sideTwo. Alle Rechte vorbehalten.</span><span>Bilal Altuntas · Bürstadt</span><span><a href={asset('impressum')}>Impressum</a><a href={asset('datenschutz')}>Datenschutz</a></span></div>
       <div className="footer-wordmark" aria-hidden="true"><span>SideTwo</span></div>
     </footer>
   )
@@ -1226,7 +1224,14 @@ function App() {
     }
   }, [])
 
-  return <><a className="skip-link" href="#main-content">Zum Hauptinhalt springen</a><main id="main-content"><Hero /><StudioImpact /><ReferencesSequence /><ServiceShowcase /><CaseStudiesPlaceholder /><Contact /><FAQ /><Blog /><Footer /></main></>
+  return <><a className="skip-link" href="#main-content">Zum Hauptinhalt springen</a><main id="main-content"><Hero /><StudioImpact /><ReferencesSequence /><CaseStudiesPlaceholder /><ServiceShowcase /><Contact /><FAQ /><Blog /><Footer /></main></>
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+export { App }
+
+// Startseite wird beim Build vorgerendert (scripts/prerender-home.mjs). Dann übernimmt React das fertige HTML.
+if (typeof document !== 'undefined' && !import.meta.env.SSR) {
+  const rootElement = document.getElementById('root')
+  if (rootElement.hasChildNodes()) hydrateRoot(rootElement, <App />)
+  else createRoot(rootElement).render(<App />)
+}

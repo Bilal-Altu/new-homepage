@@ -1,7 +1,6 @@
-import { InstagramLogo, LinkedinLogo } from '@phosphor-icons/react'
+import { InstagramLogo } from '@phosphor-icons/react'
 
 export const socialLinks = [
-  { label: 'SideTwo auf LinkedIn', href: 'https://www.linkedin.com/in/alexandros-kodalis-42a908334/', Icon: LinkedinLogo },
   { label: 'SideTwo auf Instagram', href: 'https://www.instagram.com/sidetwo.de/', Icon: InstagramLogo },
 ]
 

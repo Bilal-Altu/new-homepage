@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-legal-pages.mjs && node scripts/prerender-insights.mjs",
+    "build": "vite build && node scripts/prerender-home.mjs && node scripts/prerender-legal-pages.mjs && node scripts/prerender-insights.mjs",
     "build:production": "node scripts/build-production.mjs",
     "test:content": "node --test src/lib/directus-client.test.js src/lib/sanitize-cms-html.test.js src/lib/contact-contract.test.js src/lib/contact-success.test.js src/lib/blog-route.test.js scripts/insight-prerender-utils.test.mjs scripts/directus-only-architecture.test.mjs scripts/prelaunch-public-site.test.mjs",
     "prerender:insights": "node scripts/prerender-insights.mjs",

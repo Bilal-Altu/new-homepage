@@ -1,4 +1,4 @@
-export const projectTypeValues = Object.freeze(['Webseite', 'Automatisierung', 'KI-Agenten', 'Social Media Betreuung', 'Noch nicht sicher'])
+export const projectTypeValues = Object.freeze(['Webseite', 'Automatisierung', 'KI-Agenten', 'Social-Media- & KI-Tools', 'Noch nicht sicher'])
 export const contactFieldLimits = Object.freeze({ name: 120, email: 254, company: 160, phone: 40, message: 5000, projectType: 40, turnstileToken: 2048 })
 export const contactFieldNames = Object.freeze(['name', 'email', 'company', 'phone', 'message', 'projectType', 'turnstileToken'])
 

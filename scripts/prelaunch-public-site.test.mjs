@@ -73,7 +73,7 @@ test('the hero links to the verified Google business profile without rating clai
   const homepage = await read('src/main.jsx')
 
   assert.match(homepage, /https:\/\/www\.google\.com\/maps\/place\/\/+@49\.6515694/)
-  assert.match(homepage, /className="google-rating" href=\{googleProfileUrl\} target="_blank" rel="noopener noreferrer" aria-label="SideTwo auf Google ansehen"/)
+  assert.match(homepage, /className="google-rating" href=\{googleProfileUrl\} target="_blank" rel="noopener noreferrer" aria-label="sideTwo auf Google ansehen"/)
   assert.match(homepage, /5\.0/)
   assert.match(homepage, /Zufriedene Kunden/)
   assert.match(homepage, /assets\/people\/google-review-avatars\.webp/)
@@ -84,7 +84,7 @@ test('keeps local image delivery optimized without changing Directus card URLs o
   const homepage = await read('src/main.jsx')
   const blog = await read('src/blog.jsx')
 
-  assert.match(homepage, /hero-founders-landscape\.webp[^>]*width="1672" height="941" fetchPriority="high" decoding="async"/)
+  assert.match(homepage, /hero-bilal-landscape\.webp[^>]*width="1672" height="941" fetchPriority="high" decoding="async"/)
   assert.match(homepage, /process-motifs\.webp/)
   assert.match(homepage, /google-review-avatars\.webp/)
   assert.match(homepage, /postImageUrl\(post, \{ width: 900, height: 634 \}\)[^>]*loading="lazy" decoding="async"/)
@@ -112,10 +112,10 @@ test('the workflow reel uses base-aware local assets and follows the services se
 test('Bilal has a complete founder profile and uses the shared Instagram URL', async () => {
   const homepage = await read('src/main.jsx')
 
-  assert.match(homepage, /Bilal bringt technisches Verständnis und einen praxisnahen Blick aus der Automobilbranche mit\. Bei SideTwo fokussiert er sich auf einfache, funktionierende Lösungen\./)
+  assert.match(homepage, /Ich bringe technisches Verständnis und einen praxisnahen Blick aus der Automobilbranche mit\. Bei sideTwo baue ich einfache Lösungen, die im Alltag funktionieren\./)
   assert.match(homepage, /Kfz-Hintergrund: Ausbildung im Kfz-Bereich/)
   assert.match(homepage, /Weiterbildung: IHK-Qualifikation/)
-  assert.match(homepage, /SideTwo: praxisnahe digitale Lösungen für Unternehmen/)
+  assert.match(homepage, /sideTwo: Webseiten, Automatisierung und KI-Werkzeuge aus Bürstadt/)
   assert.match(homepage, /profileHref: instagramProfile\?\.href/)
   assert.doesNotMatch(homepage, /Profil und Lebenslauf folgen|Quick Facts werden ergänzt|Fokus und Spezialisierung folgen|Profil wird ergänzt/)
 })

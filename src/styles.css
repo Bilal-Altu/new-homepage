@@ -3026,3 +3026,70 @@ input { caret-color: var(--accent); }
   .proof-case.is-quote-expanded { height: 486px; }
   .proof-case.is-quote-expanded .proof-case-voice blockquote p { display: block; overflow: visible; -webkit-line-clamp: unset; }
 }
+
+
+/* ===== Relaunch 2026-11 (Claude): alle Referenzen als Kacheln, Stimmen als lesbare Wand ===== */
+.references-all .reference-pagination { display: none; }
+.references-all .references-wall { height: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: clamp(210px, 19vw, 300px); }
+.references-all .reference-tile:first-child { grid-column: span 2; }
+.references-all .reference-tile-cover { opacity: 1; background: linear-gradient(180deg, transparent 45%, rgba(10, 24, 25, .74)); }
+.references-all .reference-tile-cover > span { transform: none; }
+.references-all .reference-tile-cover b { font-size: clamp(16px, 1.45vw, 22px); }
+@media (max-width: 800px) {
+  .references-all .references-wall { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: clamp(150px, 42vw, 240px); }
+  .references-all .reference-tile-cover { padding: 12px; }
+  .references-all .reference-tile-cover i { display: none; }
+  .references-all .reference-tile-cover small { display: none; }
+}
+
+.proof-wall .proof-carousel-layout { width: auto; max-width: 1440px; display: block; margin-inline: max(clamp(22px, 4.4vw, 64px), calc((100vw - 1440px) / 2)); }
+.proof-wall .proof-placeholder-head { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: end; gap: 20px 60px; margin: 0 0 clamp(30px, 4vw, 48px); padding: 0; }
+.proof-wall .proof-placeholder-head .proof-scroll-title { max-width: 760px; font-size: clamp(38px, 4.4vw, 64px); }
+.proof-wall .proof-placeholder-head p { max-width: 380px; margin: 0; font-size: 14px; line-height: 1.5; }
+.proof-wall .proof-carousel-nav, .proof-wall .proof-carousel-next { display: none; }
+.proof-wall .proof-carousel-viewport { overflow: visible; }
+.proof-wall .proof-carousel-rail { width: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 16px; padding: 0; scroll-snap-type: none; }
+.proof-wall .proof-card { width: auto; height: auto; min-height: 0; }
+.proof-wall .proof-case { grid-row: span 2; }
+.proof-wall .proof-case-image { height: clamp(190px, 17vw, 250px); flex: none; }
+.proof-wall .proof-case-detail { grid-template-columns: 1fr; gap: 16px; padding: 22px 24px 26px; }
+.proof-wall .proof-case-voice { padding: 16px 0 0; border-left: 0; border-top: 1px solid rgba(27, 49, 47, .13); }
+.proof-wall .proof-review { justify-content: flex-start; padding: 26px 26px 28px; }
+.proof-wall .proof-review blockquote, .proof-wall .proof-case-voice blockquote { font-size: 16px; font-weight: 520; line-height: 1.5; letter-spacing: -.01em; color: #22383a; }
+.proof-wall .proof-case-voice blockquote p { display: block; overflow: visible; -webkit-line-clamp: unset; }
+.proof-wall .proof-case-quote-toggle { display: none !important; }
+.proof-wall .review-author strong, .proof-wall .proof-case-voice .review-author strong { font-size: 14px; }
+.proof-wall .review-author small, .proof-wall .proof-case-voice .review-author small, .proof-wall .proof-case-voice .proof-review-source { font-size: 12px; }
+.proof-wall .review-rating span { font-size: 12px; }
+.proof-wall .proof-case-services span { font-size: 11px; }
+@media (max-width: 1050px) { .proof-wall .proof-carousel-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .proof-wall .proof-carousel-layout { margin-inline: 18px; }
+  .proof-wall .proof-placeholder-head { grid-template-columns: 1fr; }
+  .proof-wall .proof-carousel-rail { grid-template-columns: 1fr; }
+  .proof-wall .proof-case { grid-row: auto; }
+  .proof-wall .proof-case.is-quote-expanded { height: auto; }
+  .proof-wall .proof-review blockquote, .proof-wall .proof-case-voice blockquote { font-size: 15px; }
+}
+
+/* Leistungskarte Social-Media- & KI-Tools: Clip-Schnitt als kleine Werkzeug-Grafik */
+.service-art-cutter { background: #e6ebe8; }
+.cutter-phone { width: 40%; aspect-ratio: 9 / 16; position: absolute; left: 9%; bottom: -12%; overflow: hidden; border: 4px solid #192321; border-radius: 18px 18px 0 0; background: radial-gradient(120% 70% at 30% 20%, #ef9e39 0%, #b4613a 38%, #1d3030 78%); box-shadow: 10px 14px 24px rgba(30,45,42,.18); transform: rotate(-3deg); }
+.cutter-play { width: 34px; height: 34px; position: absolute; top: 34%; left: calc(50% - 17px); border-radius: 50%; background: rgba(255,255,255,.28); backdrop-filter: blur(4px); }
+.cutter-play::after { content: ''; position: absolute; top: 11px; left: 13px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; }
+.cutter-subtitle { position: absolute; left: 10%; right: 10%; top: 58%; padding: 6px 7px; border-radius: 6px; color: #fff; background: rgba(13,18,18,.72); font-size: 11px; font-weight: 700; line-height: 1.2; text-align: center; }
+.cutter-subtitle b { color: #ef9e39; }
+.cutter-progress { position: absolute; left: 10%; right: 10%; top: 74%; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); }
+.cutter-progress i { display: block; width: 58%; height: 100%; border-radius: inherit; background: #fff; }
+.cutter-panel { width: 56%; position: absolute; right: -4%; top: 15%; display: grid; gap: 10px; padding: 14px 14px 16px; border: 1px solid rgba(20,42,39,.10); border-radius: 14px; background: #f7f8f5; box-shadow: -12px 16px 28px rgba(18,56,49,.13); transform: rotate(1.5deg); }
+.cutter-head { display: flex; align-items: center; gap: 7px; color: #1d3030; font-size: 11px; font-weight: 750; }
+.cutter-head i { width: 8px; height: 8px; border-radius: 50%; background: #ef9e39; }
+.cutter-head b { margin-left: auto; padding: 3px 7px; border-radius: 999px; color: #fff; background: #1d3030; font-size: 9px; }
+.cutter-track { height: 22px; display: grid; grid-template-columns: 1.2fr .6fr 1fr .5fr .9fr; gap: 3px; }
+.cutter-track span { border-radius: 4px; background: #d5ddd9; }
+.cutter-track span.is-cut { background: #ef9e39; }
+.cutter-track-text { height: 8px; grid-template-columns: 1fr 1.4fr .8fr; }
+.cutter-track-text span { background: #c3ceca; }
+.cutter-result { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid rgba(29,48,48,.1); }
+.cutter-result span { color: #1d3030; font-size: 12px; font-weight: 750; }
+.cutter-result small { color: #5f6f6c; font-size: 10px; }
